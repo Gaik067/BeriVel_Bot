@@ -1,0 +1,31 @@
+﻿import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# Токен бота
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+
+# ID администраторов
+ADMIN_IDS = list(map(int, os.getenv("ADMIN_IDS", "").split(",")))
+
+# Настройки базы данных
+DB_HOST = os.getenv("DB_HOST", "localhost")
+DB_PORT = os.getenv("DB_PORT", "5432")
+DB_NAME = os.getenv("DB_NAME", "ebike_rental")
+DB_USER = os.getenv("DB_USER", "postgres")
+DB_PASS = os.getenv("DB_PASS", "")
+
+# Redis
+REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
+REDIS_PORT = int(os.getenv("REDIS_PORT", 6379))
+
+# Проверка
+if not BOT_TOKEN:
+    print("❌ Ошибка: BOT_TOKEN не установлен!")
+    print("Получите токен у @BotFather в Telegram")
+    exit(1)
+
+if not ADMIN_IDS:
+    print("⚠️  Внимание: ADMIN_IDS не установлен")
+    print("Получите ваш ID через @userinfobot в Telegram")

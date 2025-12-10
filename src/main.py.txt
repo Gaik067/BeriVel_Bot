@@ -1,0 +1,60 @@
+﻿import asyncio
+import logging
+import sys
+import os
+from datetime import datetime
+
+from aiogram import Bot, Dispatcher, types
+from aiogram.enums import ParseMode
+from aiogram.client.default import DefaultBotProperties
+from aiogram.fsm.storage.memory import MemoryStorage
+
+# Настройка логирования
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+async def main():
+    """Главная функция запуска бота"""
+    
+    # Получаем токен из переменных окружения
+    BOT_TOKEN = os.getenv("BOT_TOKEN")
+    if not BOT_TOKEN:
+        logger.error("❌ BOT_TOKEN не установлен!")
+        return
+    
+    # Инициализация бота
+    bot = Bot(
+        token=BOT_TOKEN,
+        default=DefaultBotProperties(parse_mode=ParseMode.HTML)
+    )
+    
+    # Инициализация диспетчера
+    REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
+    REDIS_PORT = os.getenv("REDIS_PORT", 6379)
+    storage = MemoryStorage()
+    dp = Dispatcher(storage=storage)
+    
+    # Простая команда для теста
+    @dp.message()
+    async def echo(message: types.Message):
+        await message.answer(
+            "👋 Привет! Я бот для аренды велосипедов!\n\n"
+            "✅ Система работает!\n"
+            "Сейчас добавлю меню и функции...\n\n"
+            "Ваш ID: " + str(message.from_user.id)
+        )
+    
+    logger.info("🚀 Бот запускается...")
+    
+    try:
+        await dp.start_polling(bot)
+    except Exception as e:
+        logger.error(f"❌ Ошибка: {e}")
+    finally:
+        await bot.session.close()
+
+if name == "__main__":
+    asyncio.run(main())

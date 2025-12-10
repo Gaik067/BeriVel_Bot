@@ -1,0 +1,63 @@
+﻿from aiogram import Router, F
+from aiogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
+from aiogram.filters import Command
+
+router = Router()
+
+@router.message(Command("start"))
+async def start_command(message: Message):
+    """Команда /start - главное меню"""
+    
+    keyboard = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="📊 Панель управления", callback_data="panel")],
+        [InlineKeyboardButton(text="👥 Клиенты", callback_data="clients")],
+        [InlineKeyboardButton(text="🚲 Велосипеды", callback_data="bikes")],
+        [InlineKeyboardButton(text="📝 Новая аренда", callback_data="new_rental")],
+        [InlineKeyboardButton(text="💰 Финансы", callback_data="finance")],
+        [InlineKeyboardButton(text="📈 Отчёты", callback_data="reports")]
+    ])
+    
+    await message.answer(
+        "👋 <b>Добро пожаловать в CRM для аренды велосипедов!</b>\n\n"
+        "Выберите раздел:",
+        reply_markup=keyboard
+    )
+
+@router.message(Command("help"))
+async def help_command(message: Message):
+    """Команда /help - помощь"""
+    
+    text = """
+<b>📋 Доступные команды:</b>
+
+/start - Главное меню
+/help - Помощь
+/stats - Статистика
+/clients - Клиенты
+/bikes - Велосипеды
+/finance - Финансы
+/reports - Отчёты
+
+<b>📞 Поддержка:</b>
+Если что-то не работает - напишите разработчику.
+"""
+    
+    await message.answer(text)
+
+@router.message(Command("stats"))
+async def stats_command(message: Message):
+    """Команда /stats - статистика"""
+    
+    stats = """
+<b>📊 СТАТИСТИКА СИСТЕМЫ:</b>
+
+👥 Клиентов: 0
+🚲 Велосипедов: 0
+💰 Долгов: 0 руб.
+📈 Активных аренд: 0
+
+<b>💡 Подсказка:</b>
+Добавьте первого клиента и велосипед!
+"""
+    
+    await message.answer(stats)
